@@ -193,9 +193,11 @@ def load_locations():
     for library, (checkout, _) in library_sources().items():
         for ilean in sorted((checkout / '.lake' / 'build' / 'lib' / 'lean').rglob('*.ilean')):
             data = json.loads(ilean.read_text(encoding='utf-8'))
-            # A library's build may also hold the outputs of the packages that it requires; only
-            # its own modules hold its declarations.
-            if not (checkout / library_file(checkout, data['module'])).is_file():
+            # Only the library's own modules hold its declarations. Its build may also hold the
+            # outputs of the packages that it requires, and those of its Challenges and Solutions
+            # in `palomar/`, which restate its definitions and results.
+            path = data['module'].split('.')
+            if path[0] != library or not checkout.joinpath(*path).with_suffix('.lean').is_file():
                 continue
             for name, ranges in data.get('decls', {}).items():
                 locations[name] = (data['module'], ranges[4] + 1)

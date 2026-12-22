@@ -19,7 +19,7 @@ compatibility: >-
   help but are optional.
 metadata:
   author: The-Anh Vu-Le
-  version: "4.8.1"
+  version: "4.8.2"
   repository: https://github.com/vltanh/formalize-math-paper
 ---
 
