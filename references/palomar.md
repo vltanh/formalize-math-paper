@@ -163,12 +163,20 @@ The metadata is `palomar/PaperName/formalization.yaml`. Start from the current t
   Check them. Codes classify the mathematics of the result. Do not use 68V15 or 68V20 (theorem
   proving, formalization of mathematics): Palomar's editorial review rejects them, since
   formalizing a result in Lean does not make theorem proving its subject.
-- `sources`: the paper with `relationship: formalizes`, and with `author_endorsement: not-contacted`
-  unless the authors were contacted. Cited works that the formalization proves go under
-  `background`, with a note that names the argument used (the source's, another work's, a library
-  theorem, or the formalization's own); so does a work whose argument it uses, and so do cited works
-  that it assumes, with a note that says so. A formalization that proves a published result by
-  another argument relates to it by `independently-proves` instead of `formalizes`. A result that
+- `sources`: the paper, with `author_endorsement: not-contacted` unless the authors were contacted,
+  and the works it cites that matter to the formalization. The `relationship` of each, the paper's
+  included, says what the formalization does with the source's result:
+  - `formalizes`: it proves the source's result by the source's argument. This is the paper's usual
+    label, also when some of its claims are corrected;
+  - `independently-proves`: it proves the same result by another argument, also when the source was
+    not read;
+  - `adapts`: it proves a changed, specialized or extended form of the result, by any argument;
+  - `background`: it proves no result of the source. The work gives context, only its argument is
+    used, or its result is assumed, and the note says which.
+
+  When two labels fit, use `adapts` if the statement differs from the source's in substance, not
+  only in notation. The note names the argument used (the source's, another work's, a library
+  theorem, or the formalization's own) and the differences in scope. A result that
   the formalization presents first is declared by a source of `type: original-proof` with
   `relationship: other`, and every other source is then `background` or `other`
   (`original-results.md`). Results of the project's own beyond the paper are a submission of their
